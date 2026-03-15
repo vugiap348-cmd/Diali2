@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề Số 02 – Địa Lí – Cụm Trường THPT Bắc Ninh 2024–2025</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+:root{
+  --pri:#1a3a5c; --acc:#b22222; --gold:#b8720a;
+  --bg:#f0ece0; --paper:#fffef9; --bdr:#c5bca8;
+  --txt:#111; --muted:#666;
+  --cok-bg:#d4edda; --cok-fg:#155724;
+  --wrg-bg:#f8d7da; --wrg-fg:#721c24;
+  --par-bg:#fff3cd; --par-fg:#856404;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Be Vietnam Pro',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;font-size:13.5px;}
+
+/* TIMER */
+#timerBar{position:fixed;top:0;left:0;right:0;z-index:999;background:var(--pri);display:flex;align-items:center;justify-content:space-between;padding:7px 16px;box-shadow:0 2px 8px rgba(0,0,0,.4);}
+#timerBar .lbl{color:#cde;font-size:11.5px;font-weight:600;}
+#timerDisplay{font-size:23px;font-weight:700;color:#fff;letter-spacing:3px;background:rgba(255,255,255,.13);padding:3px 14px;border-radius:5px;font-variant-numeric:tabular-nums;}
+#timerDisplay.warn{color:#ffe066;}
+#timerDisplay.danger{color:#ff5555;animation:blink .9s infinite;}
+@keyframes blink{50%{opacity:.45;}}
+#btnSubmitTop{background:var(--gold);color:#fff;border:none;padding:6px 16px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;}
+#btnSubmitTop:hover{background:#8a5000;}
+#btnSubmitTop:disabled{background:#888;cursor:default;}
+
+/* PROGRESS */
+.progW{height:4px;background:#d8d0bc;}
+.progF{height:4px;background:var(--gold);transition:width .3s;}
+
+/* WRAPPER */
+#wrap{max-width:880px;margin:56px auto 50px;padding:0 14px;}
+
+/* PAPER HEADER */
+.examHdr{background:var(--paper);border:1.5px solid var(--bdr);padding:15px 22px 13px;margin-bottom:14px;border-radius:3px;}
+.examHdr .topRow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.desoBox{border:2.5px solid var(--bdr);display:inline-block;padding:4px 18px;text-align:center;}
+.desoBox .dlbl{font-size:12px;font-weight:700;text-transform:uppercase;}
+.desoBox .dnum{font-size:34px;font-weight:700;line-height:1.1;}
+.hdrRight{text-align:right;}
+.hdrRight .org{font-size:13px;font-weight:700;text-transform:uppercase;}
+.hdrRight .cnt{font-size:12px;color:var(--muted);}
+.hdrRight .brand{font-size:11.5px;font-weight:600;text-transform:uppercase;color:var(--pri);margin-top:2px;}
+.hdrRight .subj{font-size:15px;font-weight:700;color:var(--acc);text-transform:uppercase;margin:2px 0;}
+.hdrRight .timeN{font-size:12px;font-style:italic;color:var(--muted);}
+.stuRow{display:flex;gap:22px;margin-top:11px;padding-top:9px;border-top:1px solid var(--bdr);flex-wrap:wrap;}
+.stuRow .sf{font-size:12.5px;flex:1;min-width:160px;}
+.stuRow input{border:none;border-bottom:1px solid #999;font-family:inherit;font-size:12.5px;background:transparent;outline:none;padding:2px 0;width:100%;}
+
+/* SECTION */
+.secHd{background:var(--pri);color:#fff;padding:7px 15px;font-size:13px;font-weight:600;border-radius:3px 3px 0 0;margin-top:18px;}
+.secNt{background:#eef2f8;border:1px solid #c5d2e2;border-top:none;padding:5px 15px;font-size:12px;font-style:italic;color:#444;margin-bottom:8px;}
+
+/* QUESTION CARD */
+.qCard{background:var(--paper);border:1px solid var(--bdr);border-radius:3px;padding:11px 15px;margin-bottom:7px;transition:border-left .2s;}
+.qCard.done{border-left:3px solid var(--pri);}
+.qTxt{font-size:13.5px;line-height:1.65;margin-bottom:9px;font-weight:500;}
+.qTxt .qN{font-weight:700;color:var(--pri);}
+
+/* MCQ */
+.mcqG{display:grid;grid-template-columns:1fr 1fr;gap:5px;}
+.mcqO{display:flex;align-items:flex-start;gap:7px;padding:6px 9px;border:1px solid var(--bdr);border-radius:3px;cursor:pointer;font-size:13px;line-height:1.5;background:#faf8f2;transition:background .15s,border-color .15s;}
+.mcqO:hover{background:#eef2f8;border-color:#9ab;}
+.mcqO input{margin-top:2px;flex-shrink:0;accent-color:var(--pri);}
+.mcqO.sel{background:#dde8f5;border-color:var(--pri);}
+
+/* TRUE/FALSE */
+.tfList{display:flex;flex-direction:column;gap:5px;}
+.tfRow{display:flex;align-items:flex-start;gap:8px;border:1px solid var(--bdr);border-radius:3px;padding:6px 9px;background:#faf8f2;font-size:13px;line-height:1.6;}
+.tfTxt{flex:1;}
+.tfBtns{display:flex;gap:5px;flex-shrink:0;margin-top:1px;}
+.tfBtn{padding:2px 11px;border:1.5px solid var(--bdr);border-radius:3px;cursor:pointer;font-size:12px;font-weight:600;background:#fff;transition:background .15s;}
+.tfBtn:hover{background:#eee;}
+.tfBtn.selT{background:#c8e6c9;border-color:#2e7d32;color:#1b5e20;}
+.tfBtn.selF{background:#ffcdd2;border-color:#c62828;color:#7f0000;}
+
+/* SHORT ANSWER */
+.saWrap{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:6px;}
+.saD{width:36px;height:40px;border:2px solid var(--bdr);border-radius:3px;text-align:center;font-size:17px;font-weight:700;font-family:inherit;background:#fff;outline:none;transition:border-color .2s;}
+.saD:focus{border-color:var(--pri);}
+.saSep{font-size:18px;font-weight:700;color:#444;}
+
+/* INFO BOX */
+.infoBox{background:#f5f1e8;border:1px solid #d0c8b0;border-left:3px solid var(--pri);padding:9px 12px;margin-bottom:8px;font-size:13px;line-height:1.72;border-radius:0 3px 3px 0;}
+.infoBox p+p{margin-top:4px;}
+
+/* TABLE */
+.dtTbl{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0;}
+.dtTbl th,.dtTbl td{border:1px solid #bbb;padding:4px 7px;text-align:center;}
+.dtTbl th{background:#e4ddd0;font-weight:700;}
+.dtTbl .rh{text-align:left;font-weight:600;}
+.dtTbl .ri{font-style:italic;}
+.tblTit{text-align:center;font-weight:700;font-size:12.5px;text-transform:uppercase;margin:5px 0 2px;}
+.tblSrc{text-align:center;font-size:11.5px;font-style:italic;color:var(--muted);margin-bottom:3px;}
+
+/* CHART */
+.chartBox{background:#fff;border:1px solid #ccc;border-radius:3px;padding:10px 12px;margin:8px 0;}
+.chartTit{text-align:center;font-weight:700;font-size:12.5px;text-transform:uppercase;margin-top:6px;line-height:1.4;}
+.chartSrc{text-align:center;font-size:11.5px;font-style:italic;color:var(--muted);margin-top:2px;}
+
+/* RESULTS */
+#resOverlay{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.72);overflow-y:auto;padding:24px 14px;}
+#resOverlay.show{display:block;}
+.resBox{max-width:880px;margin:0 auto;background:var(--paper);border-radius:6px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.5);}
+.resHdr{background:var(--pri);padding:18px 24px;color:#fff;text-align:center;}
+.resHdr h2{font-size:19px;}
+.bigSc{font-size:50px;font-weight:700;color:var(--gold);margin:4px 0;}
+.scBrk{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:5px;font-size:12.5px;}
+.sPt{background:rgba(255,255,255,.14);padding:3px 13px;border-radius:4px;}
+.resBody{padding:17px 20px;}
+.resQ{border:1px solid var(--bdr);border-radius:3px;margin-bottom:9px;overflow:hidden;}
+.resQHd{padding:7px 12px;font-size:12.5px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.resQHd.correct{background:var(--cok-bg);color:var(--cok-fg);}
+.resQHd.partial{background:var(--par-bg);color:var(--par-fg);}
+.resQHd.wrong{background:var(--wrg-bg);color:var(--wrg-fg);}
+.resQBd{padding:9px 12px;font-size:12.5px;line-height:1.65;}
+.yA{color:var(--wrg-fg);font-weight:600;}
+.cA{color:var(--cok-fg);font-weight:600;}
+.expN{font-style:italic;color:#444;margin-top:5px;font-size:12px;}
+.resST{font-size:14px;font-weight:700;color:var(--pri);margin:13px 0 7px;}
+.resActs{text-align:center;padding:13px;border-top:1px solid var(--bdr);}
+.btnRedo{background:var(--pri);color:#fff;border:none;padding:9px 24px;border-radius:4px;font-size:13.5px;font-weight:700;cursor:pointer;margin:5px;}
+.btnRedo:hover{background:#122a45;}
+.btnClose{background:var(--acc);color:#fff;border:none;padding:9px 24px;border-radius:4px;font-size:13.5px;font-weight:700;cursor:pointer;margin:5px;}
+.btnClose:hover{background:#8b1111;}
+
+/* FOOTER */
+.endLine{text-align:center;padding:16px 0;border-top:1px solid var(--bdr);margin-top:16px;}
+.subBtn{margin-top:13px;background:var(--pri);color:#fff;border:none;padding:11px 32px;border-radius:4px;font-size:14px;font-weight:700;cursor:pointer;}
+.subBtn:hover{background:#122a45;}
+
+@media(max-width:560px){
+  .mcqG{grid-template-columns:1fr;}
+  .examHdr .topRow{flex-direction:column;}
+  .stuRow{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- TIMER -->
+<div id="timerBar">
+  <div class="lbl">📋 Cụm Trường THPT Bắc Ninh – Đề Số 02 – Địa Lí</div>
+  <div id="timerDisplay">45:00</div>
+  <button id="btnSubmitTop" onclick="submitExam()">Nộp bài ▶</button>
+</div>
+
+<div id="wrap">
+<div class="progW"><div class="progF" id="progF" style="width:0%"></div></div>
+
+<!-- HEADER -->
+<div class="examHdr">
+  <div class="topRow">
+    <div>
+      <div class="desoBox"><div class="dlbl">ĐỀ SỐ</div><div class="dnum">02</div></div>
+    </div>
+    <div class="hdrRight">
+      <div class="org">CỤM TRƯỜNG THPT BẮC NINH (2024 – 2025)</div>
+      <div class="cnt">Số câu hỏi: 28 câu – Thời gian làm bài: 50 phút</div>
+      <div class="brand">AT SCHOOL × ĐỊA LÍ THẦY TÙNG | A2. LUYỆN ĐỀ CHIẾN LƯỢC 2025</div>
+      <div class="subj">Môn: Địa Lí</div>
+      <div class="timeN">Thời gian làm bài: 50 phút, không kể thời gian phát đề</div>
+    </div>
+  </div>
+  <div class="stuRow">
+    <div class="sf">Họ và tên thí sinh: <input type="text" id="stuName" placeholder="Nhập họ tên..."></div>
+    <div class="sf">Số báo danh: <input type="text" id="stuID" placeholder="Nhập số báo danh..."></div>
+  </div>
+</div>
+
+<!-- PHẦN I -->
+<div class="secHd">PHẦN I. Thí sinh trả lời từ câu 1 – câu 18. Mỗi câu hỏi thí sinh chỉ chọn 1 phương án.</div>
+<div class="secNt">Mỗi câu đúng được 0,25 điểm.</div>
+<div id="p1wrap"></div>
+
+<!-- PHẦN II -->
+<div class="secHd">PHẦN II. Thí sinh trả lời từ câu 1 đến câu 4. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.</div>
+<div class="secNt">Đúng 1 ý: 0,1 đ | Đúng 2 ý: 0,25 đ | Đúng 3 ý: 0,5 đ | Đúng 4 ý: 1,0 đ</div>
+<div id="p2wrap"></div>
+
+<!-- PHẦN III -->
+<div class="secHd">Phần III. Thí sinh trả lời câu 1 đến câu 6.</div>
+<div class="secNt">Mỗi câu đúng được 0,25 điểm.</div>
+<div id="p3wrap"></div>
+
+<div class="endLine">
+  <div style="font-weight:700;color:var(--muted);font-size:13px;">--- HẾT ---</div>
+  <div style="font-size:12px;font-style:italic;color:var(--muted);margin-top:3px;">Cán bộ coi thi không giải thích gì thêm.</div>
+  <button class="subBtn" onclick="submitExam()">📤 Nộp bài &amp; Xem kết quả</button>
+</div>
+</div>
+
+<!-- RESULT OVERLAY -->
+<div id="resOverlay">
+  <div class="resBox">
+    <div class="resHdr">
+      <h2>🎓 KẾT QUẢ BÀI THI – ĐỀ SỐ 02</h2>
+      <div class="bigSc" id="bigSc">0.00 / 10</div>
+      <div class="scBrk" id="scBrk"></div>
+    </div>
+    <div class="resBody" id="resBody"></div>
+    <div class="resActs">
+      <button class="btnRedo" onclick="redoExam()">🔄 Làm lại (câu hỏi tráo ngẫu nhiên)</button>
+      <button class="btnClose" onclick="document.getElementById('resOverlay').classList.remove('show')">✖ Đóng</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ================================================================
+// DATA – trích nguyên văn từ đề gốc
+// ================================================================
+
+/* ---- PHẦN I – 18 MCQ ----
+   Đáp án gốc: 1B 2B 3C 4A 5D 6D 7B 8C 9C 10A 11A 12D 13A 14D 15C 16D 17C 18C
+*/
+const P1 = [
+  {
+    q: "Phần lãnh thổ phía Bắc nước ta xuất hiện các loài cây cận nhiệt và ôn đới do ảnh hưởng của",
+    opts:[
+      "khí hậu, sông ngòi.",
+      "khí hậu, địa hình.",
+      "địa hình, đất.",
+      "sông ngòi, địa hình."
+    ],
+    ans:1, // B
+    exp:"Sự xuất hiện cây cận nhiệt và ôn đới ở phần lãnh thổ phía Bắc chủ yếu do ảnh hưởng của khí hậu (gió mùa Đông Bắc lạnh) và địa hình (độ cao)."
+  },
+  {
+    q: "Xu hướng chuyển dịch cơ cấu công nghiệp nước ta là",
+    opts:[
+      "giảm nhanh tỉ trọng ngành chế biến, chế tạo.",
+      "ưu tiên phát triển các ngành công nghệ cao.",
+      "tăng tỉ trọng các ngành khai thác khoáng sản.",
+      "phát triển các ngành sử dụng nhiều tài nguyên."
+    ],
+    ans:1, // B
+    exp:"Xu hướng chuyển dịch cơ cấu công nghiệp nước ta là ưu tiên phát triển các ngành công nghệ cao."
+  },
+  {
+    q: "Phát biểu nào sau đây đúng về dân cư nước ta hiện nay?",
+    opts:[
+      "Quy mô nhỏ, tăng chậm.",
+      "Cơ cấu dân số ít thay đổi.",
+      "Đông dân, nhiều dân tộc.",
+      "Số lượng luôn cố định."
+    ],
+    ans:2, // C
+    exp:"Nước ta đông dân (gần 100 triệu người) và có nhiều dân tộc (54 dân tộc)."
+  },
+  {
+    q: "Ý nghĩa chủ yếu của chuyển dịch cơ cấu lãnh thổ kinh tế nước ta là",
+    opts:[
+      "sử dụng hiệu quả các nguồn lực, đẩy tăng trưởng kinh tế.",
+      "tăng cường liên kết giữa các vùng, hiện đại hóa nền kinh tế.",
+      "hình thành chuỗi giá trị sản phẩm, nâng cao chất lượng sống.",
+      "khai thác tối đa tự nhiên, tạo động lực mới cho nền kinh tế."
+    ],
+    ans:0, // A
+    exp:"Chuyển dịch cơ cấu lãnh thổ kinh tế giúp sử dụng hiệu quả các nguồn lực, đẩy tăng trưởng kinh tế."
+  },
+  {
+    q: "Tài nguyên đất ở đồi núi nước ta bị suy giảm chủ yếu do",
+    opts:[
+      "chất thải từ các ngành công nghiệp.",
+      "hiện tượng xâm nhập mặn gia tăng.",
+      "chất thải từ các làng nghề thủ công.",
+      "sự suy giảm của tài nguyên rừng."
+    ],
+    ans:3, // D
+    exp:"Rừng bị suy giảm dẫn đến xói mòn, rửa trôi đất đai, làm tài nguyên đất đồi núi suy giảm."
+  },
+  {
+    q: "Hoạt động nuôi trồng thủy sản ở nước ta hiện nay",
+    opts:[
+      "các vùng nước ngọt chủ yếu nuôi tôm.",
+      "sản lượng nuôi trồng ngày càng giảm.",
+      "chưa đa dạng về đối tượng nuôi trồng.",
+      "chịu sự chi phối của nhân tố thị trường."
+    ],
+    ans:3, // D
+    exp:"Nuôi trồng thủy sản chịu sự chi phối mạnh của nhân tố thị trường (xuất khẩu, giá cả...)."
+  },
+  {
+    q: "Trong sản xuất nông nghiệp, khu vực đồi núi nước ta có thế mạnh về",
+    opts:[
+      "cây hàng năm và chăn nuôi lợn.",
+      "cây lâu năm và nuôi gia súc.",
+      "cây ăn quả và nuôi gia cầm.",
+      "cây lương thực và nuôi vịt đàn."
+    ],
+    ans:1, // B
+    exp:"Khu vực đồi núi có thế mạnh trồng cây lâu năm (chè, cà phê, cao su...) và chăn nuôi gia súc lớn."
+  },
+  {
+    q: "Đô thị nước ta hiện nay",
+    opts:[
+      "chủ yếu sản xuất nông nghiệp.",
+      "đóng góp rất ít vào tổng GDP.",
+      "có sức hút lớn đối với đầu tư.",
+      "tỉ suất sinh cao hơn nông thôn."
+    ],
+    ans:2, // C
+    exp:"Đô thị nước ta có sức hút lớn đối với đầu tư trong và ngoài nước."
+  },
+  {
+    q: "Hệ quả của quá trình xâm thực mạnh ở miền đồi núi đối với sông ngòi nước ta là",
+    opts:[
+      "có nhiều phụ lưu lớn.",
+      "tạo dòng chảy mạnh.",
+      "tổng lượng phù sa lớn.",
+      "tốc độ bào mòn nhỏ."
+    ],
+    ans:2, // C
+    exp:"Xâm thực mạnh ở đồi núi khiến sông ngòi mang nhiều phù sa → tổng lượng phù sa lớn."
+  },
+  {
+    q: "Cây công nghiệp ở nước ta hiện nay",
+    opts:[
+      "được trồng theo hướng tập trung.",
+      "chủ yếu là có nguồn gốc cận nhiệt.",
+      "chỉ phân bố tập trung ở vùng núi.",
+      "có cơ cấu cây trồng chưa đa dạng."
+    ],
+    ans:0, // A
+    exp:"Cây công nghiệp ở nước ta được trồng theo hướng tập trung, hình thành các vùng chuyên canh lớn."
+  },
+  {
+    q: "Nước ta nằm trong vùng nội chí tuyến Bắc bán cầu nên",
+    opts:[
+      "có nhiệt độ trung bình năm cao.",
+      "có gió mùa hoạt động liên tục.",
+      "độ ẩm không khí trong năm cao.",
+      "lượng mưa phân hóa theo mùa."
+    ],
+    ans:0, // A
+    exp:"Nằm trong vùng nội chí tuyến nên nước ta nhận được lượng bức xạ lớn, có nhiệt độ trung bình năm cao."
+  },
+  {
+    q: "Giải pháp chủ yếu để nâng cao hiệu quả sản xuất cây công nghiệp lâu năm ở nước ta là",
+    opts:[
+      "phát triển vùng chuyên canh với công nghiệp chế biến.",
+      "thay đổi cơ cấu mùa vụ để hạn chế ảnh hưởng thiên tai.",
+      "đa dạng hóa các nông sản gắn với thị trường xuất khẩu.",
+      "mở rộng thị trường và phát triển công nghiệp chế biến."
+    ],
+    ans:3, // D
+    exp:"Giải pháp chủ yếu là mở rộng thị trường tiêu thụ và đẩy mạnh công nghiệp chế biến để nâng cao giá trị."
+  },
+  {
+    q: "Phát biểu nào sau đây đúng về tài nguyên rừng của nước ta hiện nay?",
+    opts:[
+      "Có nhiều gỗ và lâm sản quý.",
+      "Phân bố đều khắp các vùng.",
+      "Rừng trồng chiếm chủ yếu.",
+      "Tỉ lệ che phủ rừng giảm mạnh."
+    ],
+    ans:0, // A
+    exp:"Tài nguyên rừng nước ta có nhiều gỗ quý và lâm sản quý (đinh, lim, sến, táu, trầm hương...)."
+  },
+  {
+    q: "Hướng chuyên môn hóa của vùng nông nghiệp Trung du và miền núi Bắc Bộ <strong>không</strong> phải là",
+    opts:[
+      "chăn nuôi trâu.",
+      "cây dược liệu.",
+      "trồng cây ăn quả.",
+      "khai thác hải sản."
+    ],
+    ans:3, // D
+    exp:"Khai thác hải sản không phải hướng chuyên môn hóa của vùng Trung du và miền núi Bắc Bộ (không có biển)."
+  },
+  {
+    q: "Cơ cấu lao động theo thành phần kinh tế nước ta hiện nay có nhiều thay đổi chủ yếu do",
+    opts:[
+      "chuyển dịch cơ cấu ngành kinh tế.",
+      "tăng cường quá trình hiện đại hóa.",
+      "phát triển nhanh kinh tế thị trường.",
+      "thúc đẩy quá trình công nghiệp hóa."
+    ],
+    ans:2, // C
+    exp:"Phát triển nhanh kinh tế thị trường là nguyên nhân chủ yếu làm cơ cấu lao động theo thành phần kinh tế thay đổi."
+  },
+  {
+    q: "Nửa đầu mùa đông, do ảnh hưởng của gió mùa Đông Bắc nên thời tiết miền Bắc có đặc điểm",
+    opts:[
+      "lạnh ẩm.",
+      "nóng khô.",
+      "nóng ẩm.",
+      "lạnh khô."
+    ],
+    ans:3, // D
+    exp:"Nửa đầu mùa đông, gió mùa Đông Bắc thổi qua lục địa khô → thời tiết miền Bắc lạnh khô."
+  },
+  {
+    q: "Miền Bắc và Đông Bắc Bắc Bộ nước ta có nền nhiệt độ thấp hơn so với các miền khác chủ yếu do",
+    opts:[
+      "xa xích đạo, hoạt động của gió hướng đông bắc, số lần mặt trời lên thiên đỉnh.",
+      "gần vùng ngoại chí tuyến, hoạt động của gió mùa Tây Nam, núi hướng vòng cung.",
+      "nằm gần chí tuyến, hoạt động của gió mùa Đông Bắc, ảnh hưởng của địa hình.",
+      "nằm ở vùng nội chí tuyến, hoạt động của Tín phong, địa hình có nhiều đồi núi."
+    ],
+    ans:2, // C
+    exp:"Miền Bắc và Đông Bắc Bắc Bộ nền nhiệt thấp chủ yếu do nằm gần chí tuyến Bắc, chịu tác động mạnh của gió mùa Đông Bắc và địa hình thấp hướng vòng cung hút gió."
+  },
+  {
+    q: "Ý nghĩa sinh thái to lớn của các hoạt động lâm nghiệp ở nước ta là",
+    opts:[
+      "cung cấp nguyên liệu cho công nghiệp giấy.",
+      "cung cấp nguồn hàng xuất khẩu có giá trị.",
+      "bảo vệ môi trường, phòng chống thiên tai.",
+      "tạo việc làm, tăng thu nhập cho nhân dân."
+    ],
+    ans:2, // C
+    exp:"Ý nghĩa sinh thái lớn nhất của lâm nghiệp là bảo vệ môi trường và phòng chống thiên tai (lũ lụt, hạn hán...)."
+  }
+];
+
+/* ---- PHẦN II – 4 TRUE/FALSE ----
+   Đáp án gốc:
+   Câu 1: a)Sai b)Đúng c)Đúng d)Sai
+   Câu 2: a)Đúng b)Đúng c)Sai d)Đúng
+   Câu 3: a)Đúng b)Đúng c)Sai d)Sai
+   Câu 4: a)Sai b)Đúng c)Đúng d)Sai
+*/
+const P2 = [
+  {
+    type:"text",
+    intro:`Địa hình của miền đa dạng, gồm các khối núi cổ, các sơn nguyên bóc mòn, các cao nguyên ba-dan, đồng bằng châu thổ sông mở rộng, đồng bằng ven biển hẹp ngang, bị chia cắt thành các đồng bằng nhỏ và ít có khả năng mở rộng. Đường bờ biển khúc khuỷu, có nhiều vịnh nước sâu kín gió, nhiều đảo và quần đảo.`,
+    items:[
+      {label:"a)",text:"Nội dung trên thể hiện đặc điểm địa hình của miền Tây Bắc và Bắc Trung Bộ ở nước ta.",ans:false,
+       exp:"Sai – Các đặc điểm mô tả (đồng bằng ven biển hẹp ngang, vịnh nước sâu kín gió, đảo và quần đảo) thuộc miền Nam Trung Bộ và Nam Bộ (hoặc Duyên hải miền Trung), không phải Tây Bắc và Bắc Trung Bộ."},
+      {label:"b)",text:"Do ảnh hưởng của địa hình nên khí hậu của miền có sự phân hóa đa dạng theo Đông – Tây và theo độ cao.",ans:true,
+       exp:"Đúng – Địa hình đa dạng tạo nên sự phân hóa khí hậu theo chiều Đông – Tây và theo độ cao rõ rệt."},
+      {label:"c)",text:"Đặc điểm địa hình bờ biển của miền tạo điều kiện phát triển giao thông vận tải biển.",ans:true,
+       exp:"Đúng – Đường bờ biển khúc khuỷu, nhiều vịnh nước sâu kín gió tạo điều kiện xây dựng cảng biển, phát triển GTVT biển."},
+      {label:"d)",text:"Địa hình ven biển của miền bị chia cắt thành các đồng bằng nhỏ chủ yếu do tác động của sông ngòi, thủy triều và sóng biển.",ans:false,
+       exp:"Sai – Đồng bằng ven biển bị chia cắt chủ yếu do các nhánh núi ăn ra biển (địa hình), không phải sông ngòi, thủy triều và sóng biển là chủ yếu."}
+    ]
+  },
+  {
+    type:"text",
+    intro:`Nước ta có tiềm năng lớn để phát triển thủy sản, cả hoạt động đánh bắt và nuôi trồng. Trong thời gian qua, ngành thủy sản có bước phát triển đột phá, tổng sản lượng và giá trị sản xuất thủy sản không ngừng tăng lên. Giá trị xuất khẩu thủy sản đã cán mốc 11 tỉ USD năm 2022 và đưa Việt Nam trở thành quốc gia xuất khẩu thủy sản lớn hàng đầu thế giới.`,
+    items:[
+      {label:"a)",text:"Sản lượng thủy sản nuôi trồng tăng nhanh và cao hơn khai thác.",ans:true,
+       exp:"Đúng – Nuôi trồng thủy sản phát triển mạnh, sản lượng ngày càng cao hơn và đang vượt khai thác."},
+      {label:"b)",text:"Vùng biển rộng, đường bờ biển dài là điều kiện thuận lợi để nước ta phát triển cả khai thác và nuôi trồng thủy sản.",ans:true,
+       exp:"Đúng – Vùng biển rộng hơn 1 triệu km², đường bờ biển dài 3260 km là lợi thế lớn cho phát triển thủy sản."},
+      {label:"c)",text:"Vùng Đồng bằng sông Hồng có hoạt động thủy sản cả khai thác và nuôi trồng phát triển nhất cả nước do có nhiều điều kiện thuận lợi về tự nhiên và kinh tế – xã hội.",ans:false,
+       exp:"Sai – Vùng phát triển thủy sản mạnh nhất cả nước là Đồng bằng sông Cửu Long, không phải Đồng bằng sông Hồng."},
+      {label:"d)",text:"Việc mở rộng thị trường xuất khẩu thủy sản giúp ổn định sản xuất, phát huy lợi thế, nâng cao hiệu quả kinh tế.",ans:true,
+       exp:"Đúng – Mở rộng thị trường xuất khẩu giúp tiêu thụ sản phẩm, ổn định giá, kích thích sản xuất phát triển."}
+    ]
+  },
+  {
+    type:"text",
+    intro:`Năm 2023, mật độ dân số trung bình của nước ta là 303 người/km², có sự khác nhau giữa các vùng. Các vùng có mật độ dân số thấp hơn trung bình cả nước lần lượt là Tây Nguyên, Trung du và miền núi Bắc Bộ, Bắc Trung Bộ và Duyên hải miền Trung. Vùng Đồng bằng sông Hồng có mật độ dân số cao nhất cả nước 1 115 người/km², trong khi vùng Tây Nguyên là 113 người/km² thấp nhất cả nước. Phân bố dân cư chênh lệch lớn giữa các vùng sẽ tác động lớn đến phát triển kinh tế – xã hội.`,
+    items:[
+      {label:"a)",text:"Dân cư nước ta phân bố không đều giữa các vùng.",ans:true,
+       exp:"Đúng – Có sự chênh lệch lớn giữa các vùng (ĐBSH 1115 ng/km² vs Tây Nguyên 113 ng/km²)."},
+      {label:"b)",text:"Vùng Đông Nam Bộ có mật độ dân số cao hơn các vùng Tây Nguyên, Bắc Trung Bộ và Duyên hải miền Trung.",ans:true,
+       exp:"Đúng – Đông Nam Bộ là vùng kinh tế phát triển, tập trung đông dân, mật độ cao hơn các vùng nêu trên."},
+      {label:"c)",text:"Vùng Đồng bằng sông Hồng có mật độ dân số cao nhất cả nước do đây là vùng sản xuất lương thực, thực phẩm lớn nhất nước ta.",ans:false,
+       exp:"Sai – ĐBSH mật độ cao nhất là do điều kiện tự nhiên thuận lợi, lịch sử định cư lâu đời và kinh tế phát triển, không phải do là vùng sản xuất lương thực lớn nhất."},
+      {label:"d)",text:"Mật độ dân số có sự chênh lệch lớn giữa các vùng tạo thuận lợi cho nước ta sử dụng hợp lí nguồn tài nguyên thiên nhiên, giải quyết tốt vấn đề việc làm, nâng mức sống.",ans:false,
+       exp:"Sai – Chênh lệch mật độ dân số lớn giữa các vùng gây khó khăn (nơi thừa, nơi thiếu lao động), không phải tạo thuận lợi."}
+    ]
+  },
+  {
+    type:"chart",
+    chartKey:"bar_coffee",
+    items:[
+      {label:"a)",text:"Biểu đồ trên thể hiện về tốc độ tăng sản lượng cà phê của một số quốc gia giai đoạn 2018 – 2022.",ans:false,
+       exp:"Sai – Biểu đồ thể hiện sản lượng cà phê tuyệt đối (nghìn tấn) của các quốc gia năm 2018 và năm 2022, không phải tốc độ tăng."},
+      {label:"b)",text:"Trong giai đoạn 2018 – 2022, sản lượng cà phê của Phi-lip-pin giảm chậm hơn Thái Lan.",ans:true,
+       exp:"Đúng – Phi-lip-pin: 60→58 (giảm 2), Thái Lan: 24→19 (giảm 5). Phi-lip-pin giảm ít hơn (chậm hơn) Thái Lan."},
+      {label:"c)",text:"Trong giai đoạn 2018 – 2022, sản lượng cà phê của Lào và Ti-mo Let-xtê có xu hướng tăng.",ans:true,
+       exp:"Đúng – Lào: tăng (theo biểu đồ). Ti-mo Let-xtê: 8,3→11,7 tăng rõ rệt."},
+      {label:"d)",text:"Sản lượng cà phê các quốc gia trên có sự chênh lệch lớn do có tác động của các nhân tố sông ngòi, sinh vật và số lượng lao động.",ans:false,
+       exp:"Sai – Chênh lệch sản lượng cà phê chủ yếu do điều kiện tự nhiên (khí hậu, đất đai), diện tích trồng và trình độ canh tác, không phải sông ngòi và sinh vật là chủ yếu."}
+    ]
+  }
+];
+
+/* ---- PHẦN III – 6 câu trả lời ngắn ----
+   Đáp án gốc: 10,2 | 60,9 | 86,7 | 15,9 | 538 | 7
+*/
+const P3 = [
+  {
+    q:"Cho bảng số liệu:",
+    tblTitle:"Nhiệt độ không khí trung bình các tháng tại trạm quan trắc\nHà Nội (Láng) và Cà Mau năm 2023",
+    tblSrc:"(Nguồn: Niên giám Thống kê Việt Nam năm 2023, NXB Thống kê 2024)\n(Đơn vị: °C)",
+    tblData:{
+      headers:["Tháng","1","2","3","4","5","6","7","8","9","10","11","12"],
+      rows:[
+        ["Hà Nội (Láng)","18,2","20,7","22,7","25,5","29,5","30,4","31,5","29,8","29,1","27,8","24,4","19,8"],
+        ["Cà Mau","26,5","27,0","26,9","29,6","29,4","28,7","28,0","29,0","27,5","28,0","27,9","28,0"]
+      ]
+    },
+    task:"Căn cứ vào bảng số liệu trên, hãy cho biết biên độ nhiệt độ không khí trung bình năm tại trạm quan trắc Hà Nội (Láng) cao hơn biên độ nhiệt độ không khí trung bình năm tại trạm quan trắc Cà Mau là bao nhiêu °C.",
+    digits:['1','0','.','2'],
+    exp:"Biên độ nhiệt Hà Nội = T.nóng nhất – T.lạnh nhất = 31,5 – 18,2 = 13,3°C. Biên độ nhiệt Cà Mau = 29,6 – 26,5 = 3,1°C. Chênh lệch = 13,3 – 3,1 = 10,2°C."
+  },
+  {
+    q:"Cho bảng số liệu:",
+    tblTitle:"Diện tích và sản lượng lương thực có hạt của một số tỉnh nước ta năm 2022",
+    tblSrc:"(Nguồn: Niên giám Thống kê Việt Nam năm 2023, NXB Thống kê, 2024)",
+    tblData:{
+      headers:["Tỉnh","Bắc Ninh","Thái Bình","Nam Định"],
+      rows:[
+        ["Diện tích\n(nghìn ha)","61,1","160,7","146,0"],
+        ["Sản lượng\n(nghìn tấn)","397,2","1045,6","889,4"]
+      ]
+    },
+    task:"Căn cứ vào bảng số liệu trên, hãy cho biết năng suất lương thực có hạt của tỉnh thấp nhất là bao nhiêu tạ/ha (làm tròn kết quả đến một chữ số thập phân).",
+    digits:['6','0','.','9'],
+    exp:"NS Bắc Ninh = 397,2/61,1 × 10 ≈ 65,0 tạ/ha. NS Thái Bình = 1045,6/160,7 × 10 ≈ 65,1 tạ/ha. NS Nam Định = 889,4/146,0 × 10 ≈ 60,9 tạ/ha. Tỉnh thấp nhất là Nam Định: 60,9 tạ/ha."
+  },
+  {
+    q:"Cho bảng số liệu:",
+    tblTitle:"Số trang trại của Đồng bằng sông Hồng phân theo lĩnh vực hoạt động năm 2023",
+    tblSrc:"(Nguồn: Niên giám thống kê 2023, Nxb Thống kê 2024)",
+    tblData:{
+      headers:["Lĩnh vực hoạt động","Trồng trọt","Chăn nuôi","Nuôi trồng thủy sản"],
+      rows:[
+        ["Số lượng (trang trại)","207","5693","670"]
+      ]
+    },
+    task:"Căn cứ vào bảng số liệu trên, hãy cho biết tỉ trọng số trang trại chăn nuôi trong tổng số trang trại của Đồng bằng sông Hồng năm 2023 là bao nhiêu % (làm tròn kết quả đến một chữ số thập phân).",
+    digits:['8','6','.','7'],
+    exp:"Tổng số trang trại = 207 + 5693 + 670 = 6570. Tỉ trọng chăn nuôi = 5693/6570 × 100 ≈ 86,7%."
+  },
+  {
+    q:"Cho bảng số liệu:",
+    tblTitle:"Quy mô dân số và số dân thành thị một số vùng ở nước ta năm 2022",
+    tblSrc:"(Nguồn: Niên giám thống kê Việt Nam năm 2023, NXB Thống kê 2024)\n(Đơn vị: triệu người)",
+    tblData:{
+      headers:["Vùng","Tổng số dân","Số dân thành thị"],
+      rows:[
+        ["Đồng bằng sông Hồng","23,5","8,8"],
+        ["Trung du và miền núi Bắc Bộ","13,0","2,8"]
+      ]
+    },
+    task:"Căn cứ vào bảng số liệu trên, hãy cho biết, năm 2022 tỉ lệ dân thành thị của vùng Đồng bằng sông Hồng cao hơn vùng Trung du và miền núi Bắc Bộ bao nhiêu phần trăm (làm tròn kết quả đến một chữ số thập phân).",
+    digits:['1','5','.','9'],
+    exp:"Tỉ lệ ĐBSH = 8,8/23,5 × 100 ≈ 37,4%. Tỉ lệ TDMNBB = 2,8/13,0 × 100 ≈ 21,5%. Chênh lệch = 37,4 – 21,5 = 15,9%."
+  },
+  {
+    q:"Cho bảng số liệu:",
+    tblTitle:"Diện tích gieo trồng lạc của một số tỉnh nước ta năm 2019 và năm 2022",
+    tblSrc:"(Nguồn: Niên giám thống kê Việt Nam năm 2023, NXB Thống kê 2024)\n(Đơn vị: ha)",
+    tblData:{
+      headers:["Năm","Thanh Hóa","Nghệ An"],
+      rows:[
+        ["2019","9 914","13 385"],
+        ["2022","8 856","11 789"]
+      ]
+    },
+    task:"Căn cứ vào bảng số liệu trên, hãy cho biết trong giai đoạn 2019 – 2022, diện tích gieo trồng lạc của Nghệ An giảm nhiều hơn Thanh Hóa bao nhiêu ha.",
+    digits:['5','3','8'],
+    exp:"Giảm Nghệ An = 13385 – 11789 = 1596 ha. Giảm Thanh Hóa = 9914 – 8856 = 1058 ha. Nghệ An giảm nhiều hơn = 1596 – 1058 = 538 ha."
+  },
+  {
+    q:"Năm 2021, GDP nước ta đạt 8,5 triệu tỉ đồng và tổng số dân là 95,8 triệu người. Đến năm 2022, GDP nước ta đạt 9,5 triệu tỉ đồng và tổng số dân là 99,5 triệu người. Hãy cho biết GDP bình quân đầu người của nước ta năm 2022 tăng bao nhiêu triệu đồng so với năm 2021 (làm tròn kết quả đến hàng đơn vị).",
+    tblTitle:null, tblSrc:null, tblData:null, task:null,
+    digits:['7'],
+    exp:"GDP BQ 2021 = 8,5/95,8 ≈ 88,7 triệu đồng/người. GDP BQ 2022 = 9,5/99,5 ≈ 95,5 triệu đồng/người. Tăng thêm = 95,5 – 88,7 ≈ 7 triệu đồng/người."
+  }
+];
+
+// ================================================================
+// STATE
+// ================================================================
+let timerSec=45*60, timerInv=null, submitted=false;
+let ord1=[],ord2=[],ord3=[],optOrds=[];
+let a1={},a2={},a3={};
+
+// ================================================================
+// HELPERS
+// ================================================================
+const rng=n=>[...Array(n).keys()];
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+
+// ================================================================
+// INIT
+// ================================================================
+function initExam(){
+  submitted=false; a1={}; a2={}; a3={};
+  timerSec=45*60;
+  if(timerInv)clearInterval(timerInv);
+
+  ord1=shuffle(rng(P1.length));
+  ord2=shuffle(rng(P2.length));
+  ord3=shuffle(rng(P3.length));
+  optOrds=P1.map(()=>shuffle([0,1,2,3]));
+
+  P2.forEach((_,i)=>{a2[i]={};P2[i].items.forEach((_,j)=>a2[i][j]=null);});
+
+  renderP1(); renderP2(); renderP3();
+  startTimer();
+  updateProg();
+  document.getElementById('btnSubmitTop').disabled=false;
+  document.getElementById('btnSubmitTop').textContent='Nộp bài ▶';
+}
+
+// ================================================================
+// TIMER
+// ================================================================
+function startTimer(){
+  updateTimerUI();
+  timerInv=setInterval(()=>{
+    if(timerSec<=0){clearInterval(timerInv);submitExam(true);return;}
+    timerSec--;updateTimerUI();
+  },1000);
+}
+function updateTimerUI(){
+  const el=document.getElementById('timerDisplay');
+  const m=Math.floor(timerSec/60),s=timerSec%60;
+  el.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  el.className=timerSec<=60?'danger':timerSec<=300?'warn':'';
+}
+
+// ================================================================
+// PROGRESS
+// ================================================================
+function updateProg(){
+  const tot=P1.length+P2.length*4+P3.length;
+  let done=Object.keys(a1).length;
+  Object.values(a2).forEach(o=>Object.values(o).forEach(v=>{if(v!==null)done++;}));
+  Object.values(a3).forEach(v=>{if(v&&Object.values(v).some(x=>x!==''))done++;});
+  document.getElementById('progF').style.width=Math.round(done/tot*100)+'%';
+}
+
+// ================================================================
+// RENDER PART 1
+// ================================================================
+function renderP1(){
+  const c=document.getElementById('p1wrap');c.innerHTML='';
+  const L=['A','B','C','D'];
+  ord1.forEach((oi,di)=>{
+    const q=P1[oi],oo=optOrds[oi];
+    const div=document.createElement('div');
+    div.className='qCard'+(a1[oi]!==undefined?' done':'');
+    div.id='p1c_'+oi;
+    let opts='<div class="mcqG">';
+    oo.forEach((ov,li)=>{
+      const sel=a1[oi]===ov?' sel':'';
+      opts+=`<label class="mcqO${sel}" id="p1o_${oi}_${ov}" onclick="selP1(${oi},${ov})">
+        <input type="radio" name="p1_${oi}" value="${ov}"${a1[oi]===ov?' checked':''} onclick="selP1(${oi},${ov})">
+        <span><strong>${L[li]}.</strong> ${q.opts[ov]}</span>
+      </label>`;
+    });
+    opts+='</div>';
+    div.innerHTML=`<div class="qTxt"><span class="qN">Câu ${di+1}.</span> ${q.q}</div>${opts}`;
+    c.appendChild(div);
+  });
+}
+function selP1(oi,ov){
+  a1[oi]=ov;
+  document.querySelectorAll(`[id^="p1o_${oi}_"]`).forEach(l=>l.classList.remove('sel'));
+  const el=document.getElementById(`p1o_${oi}_${ov}`);if(el)el.classList.add('sel');
+  document.querySelectorAll(`input[name="p1_${oi}"]`).forEach(r=>r.checked=(parseInt(r.value)===ov));
+  document.getElementById('p1c_'+oi).classList.add('done');
+  updateProg();
+}
+
+// ================================================================
+// RENDER PART 2
+// ================================================================
+function renderP2(){
+  const c=document.getElementById('p2wrap');c.innerHTML='';
+  ord2.forEach((oi,di)=>{
+    const q=P2[oi];
+    if(!a2[oi]){a2[oi]={};q.items.forEach((_,j)=>a2[oi][j]=null);}
+    const div=document.createElement('div');div.className='qCard';div.id='p2c_'+oi;
+
+    let body='';
+    if(q.type==='text'){
+      body=`<div class="infoBox"><p>${q.intro}</p></div>`;
+    } else if(q.type==='chart'){
+      if(q.chartKey==='bar_coffee') body=buildBarCoffee();
+    }
+
+    let tf='<div class="tfList">';
+    q.items.forEach((item,ii)=>{
+      const ts=a2[oi][ii]===true?' selT':'',fs=a2[oi][ii]===false?' selF':'';
+      tf+=`<div class="tfRow" id="p2r_${oi}_${ii}">
+        <div class="tfTxt"><strong>${item.label}</strong> ${item.text}</div>
+        <div class="tfBtns">
+          <button class="tfBtn${ts}" id="p2t_${oi}_${ii}" onclick="selTF(${oi},${ii},true)">Đúng</button>
+          <button class="tfBtn${fs}" id="p2f_${oi}_${ii}" onclick="selTF(${oi},${ii},false)">Sai</button>
+        </div>
+      </div>`;
+    });
+    tf+='</div>';
+
+    div.innerHTML=`<div class="qTxt"><span class="qN">Câu ${di+1}.</span> Cho ${q.type==='chart'?'biểu đồ':'thông tin'} sau:</div>${body}${tf}`;
+    c.appendChild(div);
+  });
+}
+function selTF(oi,ii,val){
+  a2[oi][ii]=val;
+  document.getElementById(`p2t_${oi}_${ii}`).className='tfBtn'+(val===true?' selT':'');
+  document.getElementById(`p2f_${oi}_${ii}`).className='tfBtn'+(val===false?' selF':'');
+  updateProg();
+}
+
+// ================================================================
+// RENDER PART 3
+// ================================================================
+function renderP3(){
+  const c=document.getElementById('p3wrap');c.innerHTML='';
+  ord3.forEach((oi,di)=>{
+    const q=P3[oi];
+    const div=document.createElement('div');div.className='qCard';div.id='p3c_'+oi;
+
+    let tbl='';
+    if(q.tblTitle){
+      tbl+=`<div class="tblTit">${q.tblTitle.replace(/\n/g,'<br>')}</div>`;
+      if(q.tblSrc) tbl+=`<div class="tblSrc">${q.tblSrc.replace(/\n/g,'<br>')}</div>`;
+      if(q.tblData){
+        tbl+='<table class="dtTbl"><thead><tr>';
+        q.tblData.headers.forEach(h=>tbl+=`<th>${h}</th>`);
+        tbl+='</tr></thead><tbody>';
+        q.tblData.rows.forEach(row=>{
+          tbl+='<tr>';
+          row.forEach((cell,ci)=>tbl+=ci===0?`<td class="rh">${cell.replace(/\n/g,'<br>')}</td>`:`<td>${cell}</td>`);
+          tbl+='</tr>';
+        });
+        tbl+='</tbody></table>';
+      }
+    }
+
+    const dH=buildDigits(oi,q.digits);
+    div.innerHTML=`<div class="qTxt"><span class="qN">Câu ${di+1}.</span> ${q.q}</div>${tbl}${q.task?`<div style="font-size:13px;margin:7px 0;line-height:1.6;">${q.task}</div>`:''}${dH}`;
+    c.appendChild(div);
+  });
+}
+function buildDigits(oi,digits){
+  let h=`<div class="saWrap" id="saw_${oi}">`;
+  digits.forEach((d,idx)=>{
+    if(d==='.') h+='<span class="saSep">,</span>';
+    else {
+      const cv=a3[oi]&&a3[oi][idx]!==undefined?a3[oi][idx]:'';
+      h+=`<input class="saD" type="text" maxlength="1" inputmode="numeric"
+        id="sad_${oi}_${idx}" value="${cv}"
+        oninput="onSaIn(${oi},${idx},this)"
+        onkeydown="onSaKey(event,${oi},${idx})"
+        placeholder="_">`;
+    }
+  });
+  return h+'</div>';
+}
+function onSaIn(oi,idx,inp){
+  inp.value=inp.value.replace(/[^0-9]/g,'');
+  saveP3(oi);
+  if(inp.value){
+    const d=P3[oi].digits;
+    let nx=idx+1;while(nx<d.length&&d[nx]==='.')nx++;
+    if(nx<d.length){const ni=document.getElementById(`sad_${oi}_${nx}`);if(ni)ni.focus();}
+  }
+  updateProg();
+}
+function onSaKey(e,oi,idx){
+  if(e.key==='Backspace'){
+    const el=document.getElementById(`sad_${oi}_${idx}`);
+    if(el&&!el.value){
+      const d=P3[oi].digits;let pv=idx-1;
+      while(pv>=0&&d[pv]==='.')pv--;
+      if(pv>=0){const pi=document.getElementById(`sad_${oi}_${pv}`);if(pi){pi.value='';pi.focus();saveP3(oi);}}
+    }
+  }
+}
+function saveP3(oi){
+  const vals={};
+  P3[oi].digits.forEach((d,idx)=>{
+    if(d!=='.'){const el=document.getElementById(`sad_${oi}_${idx}`);vals[idx]=el?el.value:'';}
+  });
+  a3[oi]=vals;
+}
+
+// ================================================================
+// CHART: Bar – Sản lượng cà phê
+// Data from image:
+//   Lào: 2018=?, 2022=? (bar chart shows leftmost very tall ~154 and 171)
+//   Actually from image: Lào is NOT shown large; the tallest bars are unlabeled "Quốc gia" 
+//   Reading image carefully:
+//   X-axis labels (left→right): Lào | Phi-lip-pin | Thái Lan | Ti-mo Let-xtê | Quốc gia
+//   Wait – re-reading: "T.Ao  Phi-lip-pin  Thái Lan  Ti-mo Let-xtê  Quốc gia"
+//   Values year 2018 / 2022:
+//     Lào (T.Ao?): unclear, image shows first group very tall 154/171
+//     Actually image label shows: Lào | Phi-lip-pin | Thái Lan | Ti-mo Let-xtê | Quốc gia(?)
+//   From the data items in P2 Q4: "Phi-lip-pin: 60→58, Thái Lan: 24→19, Ti-mo Let-xtê: 8,3→11,7"
+//   The tall bars on left must be Lào (154, 171 nghìn tấn)
+//   So: Lào:154/171, Phi-lip-pin:60/58, Thái Lan:24/19, Ti-mo Let-xtê:8.3/11.7
+//   "Quốc gia" on x-axis likely means the x-axis title not a 5th country
+// ================================================================
+function buildBarCoffee(){
+  const countries=['Lào','Phi-lip-pin','Thái Lan','Ti-mo\nLet-xtê'];
+  const y2018=[154, 60, 24, 8.3];
+  const y2022=[171, 58, 19, 11.7];
+
+  const W=420, H=240, pL=40, pR=20, pT=36, pB=44;
+  const cW=W-pL-pR, cH=H-pT-pB;
+  const maxV=210;
+  const n=countries.length;
+  const slotW=cW/n;
+  const bw=slotW*0.28;
+  const gap=slotW*0.06;
+
+  function bx18(i){return pL+i*slotW+slotW*0.18;}
+  function bx22(i){return bx18(i)+bw+gap;}
+  function bcy(i){return pL+i*slotW+slotW/2;}
+  function yV(v){return pT+cH-(v/maxV)*cH;}
+
+  let svg=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:${W}px;margin:0 auto">`;
+
+  // axes
+  svg+=`<line x1="${pL}" y1="${pT}" x2="${pL}" y2="${pT+cH}" stroke="#888" stroke-width="1"/>`;
+  svg+=`<line x1="${pL}" y1="${pT+cH}" x2="${W-pR}" y2="${pT+cH}" stroke="#888" stroke-width="1"/>`;
+
+  // Y gridlines & labels
+  [0,50,100,150,200].forEach(v=>{
+    const y=yV(v);
+    svg+=`<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="#e0e0e0" stroke-width="0.6" stroke-dasharray="${v===0?'none':'4,3'}"/>`;
+    svg+=`<text x="${pL-4}" y="${y}" text-anchor="end" dominant-baseline="middle" font-size="10" fill="#555">${v}</text>`;
+  });
+  svg+=`<text transform="rotate(-90,12,${pT+cH/2})" x="12" y="${pT+cH/2}" text-anchor="middle" font-size="10" fill="#444">Nghìn tấn</text>`;
+
+  // bars
+  countries.forEach((name,i)=>{
+    // 2018 bar (dotted pattern via hatch)
+    const x18=bx18(i), x22=bx22(i);
+    const h18=(y2018[i]/maxV)*cH, h22=(y2022[i]/maxV)*cH;
+    const y18=yV(y2018[i]), y22=yV(y2022[i]);
+
+    // 2018 – hatched (use lighter grey with border)
+    svg+=`<rect x="${x18}" y="${y18}" width="${bw}" height="${h18}" fill="#ccc" stroke="#888" stroke-width="0.8" stroke-dasharray="none"/>`;
+    // inner hatch lines for 2018
+    for(let hy=y18+4;hy<y18+h18;hy+=5){
+      svg+=`<line x1="${x18}" y1="${hy}" x2="${x18+bw}" y2="${hy}" stroke="#888" stroke-width="0.5"/>`;
+    }
+
+    // 2022 – solid grey
+    svg+=`<rect x="${x22}" y="${y22}" width="${bw}" height="${h22}" fill="#777" stroke="#555" stroke-width="0.8"/>`;
+
+    // value labels above bars
+    svg+=`<text x="${x18+bw/2}" y="${y18-3}" text-anchor="middle" font-size="9" font-weight="700" fill="#333">${y2018[i]}</text>`;
+    svg+=`<text x="${x22+bw/2}" y="${y22-3}" text-anchor="middle" font-size="9" font-weight="700" fill="#333">${y2022[i]}</text>`;
+
+    // x-axis label (handle multi-line)
+    const lines=name.split('\n');
+    const labelY=pT+cH+13;
+    const cx=bx18(i)+bw+gap/2;
+    lines.forEach((ln,li)=>{
+      svg+=`<text x="${cx}" y="${labelY+li*11}" text-anchor="middle" font-size="10" fill="#333">${ln}</text>`;
+    });
+  });
+
+  // X axis title
+  svg+=`<text x="${pL+cW/2}" y="${H-3}" text-anchor="middle" font-size="10" fill="#555">Quốc gia</text>`;
+
+  // legend
+  const lx=pL+4, ly=pT-28;
+  // 2018 hatched
+  svg+=`<rect x="${lx}" y="${ly}" width="14" height="11" fill="#ccc" stroke="#888" stroke-width="0.8"/>`;
+  for(let hy=ly+3;hy<ly+11;hy+=4)svg+=`<line x1="${lx}" y1="${hy}" x2="${lx+14}" y2="${hy}" stroke="#888" stroke-width="0.5"/>`;
+  svg+=`<text x="${lx+17}" y="${ly+6}" dominant-baseline="middle" font-size="10" fill="#333">Năm 2018</text>`;
+  // 2022 solid
+  svg+=`<rect x="${lx+80}" y="${ly}" width="14" height="11" fill="#777" stroke="#555" stroke-width="0.8"/>`;
+  svg+=`<text x="${lx+97}" y="${ly+6}" dominant-baseline="middle" font-size="10" fill="#333">Năm 2022</text>`;
+
+  svg+='</svg>';
+  return `<div class="chartBox">${svg}
+    <div class="chartTit">Biểu đồ về sản lượng cà phê của một số quốc gia giai đoạn 2018 – 2022</div>
+    <div class="chartSrc">(Nguồn: Niên giám thống kê Việt Nam năm 2023, Nxb Thống kê 2024)</div>
+  </div>`;
+}
+
+// ================================================================
+// SUBMIT
+// ================================================================
+function submitExam(auto=false){
+  if(submitted)return;
+  if(!auto&&!confirm('Bạn có chắc chắn muốn nộp bài không?'))return;
+  submitted=true;
+  clearInterval(timerInv);
+  document.getElementById('btnSubmitTop').disabled=true;
+  document.getElementById('btnSubmitTop').textContent='✔ Đã nộp';
+
+  ord3.forEach(oi=>saveP3(oi));
+
+  // Score P1
+  let s1=0;
+  const r1=ord1.map((oi,di)=>{const ok=a1[oi]===P1[oi].ans;if(ok)s1+=0.25;return{oi,di,ok};});
+
+  // Score P2
+  const sMap=[0,0.1,0.25,0.5,1.0];
+  let s2=0;
+  const r2=ord2.map((oi,di)=>{
+    const q=P2[oi];let cnt=0;
+    const iR=q.items.map((item,ii)=>{const uv=a2[oi]?a2[oi][ii]:null;const ok=uv===item.ans;if(ok)cnt++;return{item,uv,ok};});
+    const pts=sMap[cnt]||0;s2+=pts;
+    return{oi,di,iR,cnt,pts};
+  });
+
+  // Score P3
+  let s3=0;
+  const r3=ord3.map((oi,di)=>{
+    const q=P3[oi];
+    const uV=[];
+    q.digits.forEach((d,idx)=>{if(d!=='.')uV.push(a3[oi]&&a3[oi][idx]!==undefined?a3[oi][idx]:'');});
+    const cV=q.digits.filter(d=>d!=='.');
+    const ok=uV.every((v,i)=>v===String(cV[i]));
+    if(ok)s3+=0.25;
+    return{oi,di,uV,cV,ok};
+  });
+
+  const total=Math.min(10,+(s1+s2+s3).toFixed(2));
+  showResults(total,s1,s2,s3,r1,r2,r3);
+}
+
+// ================================================================
+// SHOW RESULTS
+// ================================================================
+function showResults(total,s1,s2,s3,r1,r2,r3){
+  document.getElementById('bigSc').textContent=total.toFixed(2)+' / 10';
+  document.getElementById('scBrk').innerHTML=`
+    <div class="sPt">Phần I: ${s1.toFixed(2)} / 4,50</div>
+    <div class="sPt">Phần II: ${s2.toFixed(2)} / 4,00</div>
+    <div class="sPt">Phần III: ${s3.toFixed(2)} / 1,50</div>`;
+
+  const L=['A','B','C','D'];
+  let html='';
+
+  html+='<div class="resST">▌ PHẦN I – Trắc nghiệm nhiều phương án</div>';
+  r1.forEach(({oi,di,ok})=>{
+    const q=P1[oi],oo=optOrds[oi];
+    const uA=a1[oi];
+    const uL=uA!==undefined?L[oo.indexOf(uA)]:'–';
+    const cL=L[oo.indexOf(q.ans)];
+    html+=`<div class="resQ">
+      <div class="resQHd ${ok?'correct':'wrong'}">
+        <span>Câu ${di+1}. ${q.q.replace(/<[^>]+>/g,'')}</span><span>${ok?'+0,25':'0'} đ</span>
+      </div>
+      <div class="resQBd">
+        <div>Bạn chọn: <span class="${ok?'cA':'yA'}">${uA!==undefined?uL+'. '+q.opts[uA]:'Chưa trả lời'}</span></div>
+        ${!ok?`<div>Đáp án đúng: <span class="cA">${cL}. ${q.opts[q.ans]}</span></div>`:''}
+        <div class="expN">📖 ${q.exp}</div>
+      </div></div>`;
+  });
+
+  html+='<div class="resST">▌ PHẦN II – Trắc nghiệm đúng / sai</div>';
+  r2.forEach(({oi,di,iR,cnt,pts})=>{
+    const cls=cnt===4?'correct':cnt>=2?'partial':'wrong';
+    html+=`<div class="resQ">
+      <div class="resQHd ${cls}"><span>Câu ${di+1} (${cnt}/4 ý đúng)</span><span>+${pts.toFixed(2)} đ</span></div>
+      <div class="resQBd">`;
+    iR.forEach(({item,uv,ok})=>{
+      const uS=uv===null?'Chưa chọn':uv?'Đúng':'Sai';
+      const cS=item.ans?'Đúng':'Sai';
+      html+=`<div style="margin-bottom:6px"><strong>${item.label}</strong> ${item.text}<br>
+        Bạn chọn: <span class="${ok?'cA':'yA'}">${uS}</span>
+        ${!ok?` → Đáp án: <span class="cA">${cS}</span>`:''}
+        <div class="expN">📖 ${item.exp}</div></div>`;
+    });
+    html+=`</div></div>`;
+  });
+
+  html+='<div class="resST">▌ PHẦN III – Trả lời ngắn</div>';
+  r3.forEach(({oi,di,uV,cV,ok})=>{
+    const q=P3[oi];
+    function disp(vals){let s='',vi=0;q.digits.forEach(d=>{s+=d==='.'?',':(vals[vi++]||'_');});return s;}
+    html+=`<div class="resQ">
+      <div class="resQHd ${ok?'correct':'wrong'}">
+        <span>Câu ${di+1}. ${q.q.substring(0,90)}…</span><span>${ok?'+0,25':'0'} đ</span>
+      </div>
+      <div class="resQBd">
+        <div>Bạn điền: <span class="${ok?'cA':'yA'}">${disp(uV)}</span></div>
+        ${!ok?`<div>Đáp án đúng: <span class="cA">${disp(cV)}</span></div>`:''}
+        <div class="expN">📖 ${q.exp}</div>
+      </div></div>`;
+  });
+
+  document.getElementById('resBody').innerHTML=html;
+  const ov=document.getElementById('resOverlay');
+  ov.classList.add('show');ov.scrollTop=0;
+}
+
+// ================================================================
+// REDO
+// ================================================================
+function redoExam(){
+  if(!confirm('Làm lại bài từ đầu? Câu hỏi sẽ tráo ngẫu nhiên.'))return;
+  document.getElementById('resOverlay').classList.remove('show');
+  document.getElementById('stuName').value='';
+  document.getElementById('stuID').value='';
+  initExam();window.scrollTo(0,0);
+}
+
+window.onload=initExam;
+</script>
+</body>
+</html>
+
